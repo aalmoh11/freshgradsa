@@ -1,0 +1,21 @@
+# Used only on the server, together with compose.yaml.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+
+# The certificate is kept here, so a deploy does not ask for a new one.
+volumes:
+  caddy_data:
+  caddy_config:
