@@ -11,7 +11,8 @@ export function formatDate(date) {
 }
 
 export function formatPrice(price) {
-  if (price === "subscription") return "Monthly Coursera subscription";
+  if (price === "coursera") return "Monthly Coursera subscription";
+  if (price === "udacity") return "Monthly Udacity subscription";
   return price ?? "Price on the official page";
 }
 

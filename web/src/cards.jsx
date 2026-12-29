@@ -19,13 +19,13 @@ function OfficialLink({ url, name }) {
 export function CertificateCard({ certificate, first = false }) {
   return (
     <li className="card">
-      <h3>{certificate.name}</h3>
       <p className="provider">{certificate.provider}</p>
+      <h3>{certificate.name}</h3>
       <p>
         {levels[certificate.level]} level. {formatPrice(certificate.price)}
       </p>
       {certificate.note && <p className="note">{certificate.note}</p>}
-      {first && <p className="tag">Start with this one</p>}
+      {first && <p className="tag gold">Start with this one</p>}
       <OfficialLink url={certificate.url} name={certificate.name} />
     </li>
   );
@@ -35,8 +35,8 @@ export function ProgramCard({ program }) {
   const place = [program.city, program.length].filter(Boolean).join(", ");
   return (
     <li className="card">
-      <h3>{program.name}</h3>
       <p className="provider">{program.provider}</p>
+      <h3>{program.name}</h3>
       {place && <p>{place}</p>}
       {program.majors && <p className="note">Majors: {program.majors}</p>}
       {program.note && <p className="note">{program.note}</p>}
