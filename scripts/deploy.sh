@@ -7,7 +7,7 @@ main() {
 
   local api="https://api.github.com/repos/aalmoh11/moaskarak/actions/workflows/ci.yml/runs"
   local passed deployed
-  passed=$(curl -fsS "$api?branch=main&event=push&status=success&per_page=1" | jq -r '.workflow_runs[0].head_sha // empty')
+  passed=$(curl -fsSL "$api?branch=main&event=push&status=success&per_page=1" | jq -r '.workflow_runs[0].head_sha // empty')
   deployed=$(cat "$HOME/deployed-commit" 2>/dev/null || true)
 
   if [ -z "$passed" ] || [ "$passed" = "$deployed" ]; then
