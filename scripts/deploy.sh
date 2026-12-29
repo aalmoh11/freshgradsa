@@ -18,7 +18,7 @@ main() {
   git fetch origin main
   git checkout --quiet --detach "$passed"
   docker compose up --build -d
-  curl -fsS --retry 10 --retry-delay 2 --retry-all-errors -o /dev/null http://localhost/api/programs
+  timeout 60 bash -c 'until docker compose exec -T web wget -qO /dev/null http://127.0.0.1/api/programs; do sleep 2; done'
   echo "$passed" > "$HOME/deployed-commit"
   docker image prune -f
   echo "$(date) Done"
