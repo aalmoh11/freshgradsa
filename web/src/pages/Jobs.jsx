@@ -2,6 +2,11 @@ import { Link, useSearchParams } from "react-router";
 import { CertificateCard, ProgramCard } from "../cards.jsx";
 import { openPrograms } from "../format.js";
 
+const groups = [
+  { id: "tech", label: "Tech" },
+  { id: "business", label: "Business and engineering" },
+];
+
 export default function Jobs({ data }) {
   const [params, setParams] = useSearchParams();
   const job = data.jobs.find((item) => item.id === params.get("job")) ?? data.jobs[0];
@@ -26,26 +31,41 @@ export default function Jobs({ data }) {
         <label className="job-select">
           Job
           <select value={job.id} onChange={(event) => choose(event.target.value)}>
-            {data.jobs.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.title}
-              </option>
+            {groups.map((group) => (
+              <optgroup key={group.id} label={group.label}>
+                {data.jobs
+                  .filter((item) => item.group === group.id)
+                  .map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.title}
+                    </option>
+                  ))}
+              </optgroup>
             ))}
           </select>
         </label>
-        <ul className="job-list" aria-label="Jobs">
-          {data.jobs.map((item) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                aria-pressed={item.id === job.id}
-                onClick={() => choose(item.id)}
-              >
-                {item.title}
-              </button>
-            </li>
+        <div className="job-list">
+          {groups.map((group) => (
+            <div key={group.id}>
+              <h2 id={`group-${group.id}`}>{group.label}</h2>
+              <ul aria-labelledby={`group-${group.id}`}>
+                {data.jobs
+                  .filter((item) => item.group === group.id)
+                  .map((item) => (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        aria-pressed={item.id === job.id}
+                        onClick={() => choose(item.id)}
+                      >
+                        {item.title}
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
 
         <div>
           <h2 className="job-title">{job.title}</h2>

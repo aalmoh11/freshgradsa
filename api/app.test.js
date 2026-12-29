@@ -46,3 +46,13 @@ test("every bootcamp points to jobs that exist", async () => {
     for (const id of program.jobs) assert.ok(ids.includes(id), id);
   }
 });
+
+test("every certificate has a level and an official link", async () => {
+  const certificates = (await request(app).get("/api/certificates")).body;
+  const ids = certificates.map((certificate) => certificate.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const certificate of certificates) {
+    assert.ok(["beginner", "intermediate"].includes(certificate.level), certificate.id);
+    assert.match(certificate.url, /^https:\/\//);
+  }
+});
