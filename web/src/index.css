@@ -1,20 +1,293 @@
+:root {
+  color-scheme: light dark;
+  --page: #f1f5f4;
+  --surface: #ffffff;
+  --text: #21302d;
+  --soft-text: #55655f;
+  --line: #dde6e3;
+  --accent: #1f6b5e;
+  --accent-soft: #e3f0ec;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #151c1a;
+    --surface: #1d2624;
+    --text: #e2eae7;
+    --soft-text: #a3b3ad;
+    --line: #303c39;
+    --accent: #83cbb9;
+    --accent-soft: #263a35;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  background: #f4f6f8;
-  color: #1c2733;
+  background: var(--page);
+  color: var(--text);
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+header,
+main,
+footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+header {
+  padding-top: 48px;
+  padding-bottom: 32px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  line-height: 1.4;
+  color: var(--accent);
+}
+
+header p {
+  max-width: 55ch;
+  font-size: 1.125rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 12px;
+}
+
+nav a {
+  padding: 8px 0;
 }
 
 main {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 32px 16px;
+  display: grid;
+  gap: 32px;
 }
 
-article {
-  background: white;
-  border: 1px solid #d5dce3;
+section {
+  scroll-margin-top: 16px;
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.picker h2 {
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+}
+
+.job-select {
+  display: none;
+}
+
+.job-list button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
   border-radius: 8px;
-  padding: 16px;
-  margin-top: 16px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.job-list button:hover {
+  background: var(--surface);
+}
+
+.job-list button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.panel {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.panel h2 {
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+/* English titles read left to right but line up with the Arabic text. */
+.panel h2[dir="ltr"],
+h4[dir="ltr"] {
+  text-align: right;
+}
+
+.panel h3 {
+  margin-top: 28px;
+  font-size: 1.125rem;
+  color: var(--accent);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.row > a {
+  flex-shrink: 0;
+  padding: 10px 0;
+}
+
+h4 {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  color: var(--soft-text);
+}
+
+.note,
+.empty {
+  color: var(--soft-text);
+  font-size: 0.9375rem;
+}
+
+.empty {
+  margin-top: 8px;
+}
+
+.tag {
+  width: fit-content;
+  margin-top: 8px;
+  padding: 2px 12px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.9375rem;
+}
+
+.tag.muted {
+  background: var(--page);
+  color: var(--soft-text);
+}
+
+footer {
+  display: grid;
+  gap: 8px;
+  padding-top: 32px;
+  padding-bottom: 48px;
+  color: var(--soft-text);
+  font-size: 0.9375rem;
+}
+
+.message {
+  padding: 48px 20px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  header {
+    padding-top: 28px;
+    padding-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .jobs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .job-list,
+  .picker h2 {
+    display: none;
+  }
+
+  .job-select {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  select {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

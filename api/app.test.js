@@ -15,11 +15,34 @@ test("programs list is not empty", async () => {
   assert.ok(res.body.length > 0);
 });
 
-test("every program has a name, a closing date and a link", async () => {
+test("every program has a name, a link, and a closing date or null", async () => {
   const res = await request(app).get("/api/programs");
   for (const program of res.body) {
     assert.ok(program.name);
-    assert.match(program.closesOn, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(["bootcamp", "gdp"].includes(program.type));
     assert.match(program.url, /^https:\/\//);
+    if (program.closesOn !== null) {
+      assert.match(program.closesOn, /^\d{4}-\d{2}-\d{2}$/);
+    }
+  }
+});
+
+test("every job points to certificates that exist", async () => {
+  const { jobs } = (await request(app).get("/api/jobs")).body;
+  const certificates = (await request(app).get("/api/certificates")).body;
+  const ids = certificates.map((certificate) => certificate.id);
+  assert.ok(jobs.length > 0);
+  for (const job of jobs) {
+    assert.ok(job.certificates.length > 0, job.title);
+    for (const id of job.certificates) assert.ok(ids.includes(id), id);
+  }
+});
+
+test("every bootcamp points to jobs that exist", async () => {
+  const { jobs } = (await request(app).get("/api/jobs")).body;
+  const programs = (await request(app).get("/api/programs")).body;
+  const ids = jobs.map((job) => job.id);
+  for (const program of programs.filter((p) => p.type === "bootcamp")) {
+    for (const id of program.jobs) assert.ok(ids.includes(id), id);
   }
 });
