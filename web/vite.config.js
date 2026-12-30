@@ -6,6 +6,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": "http://localhost:3000",
+      "/sitemap.xml": "http://localhost:3000",
     },
   },
 });

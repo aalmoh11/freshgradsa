@@ -22,3 +22,16 @@ export function openPrograms(programs, type) {
     .filter((program) => !program.startsOn || program.startsOn >= today)
     .sort((a, b) => nextDate(a).localeCompare(nextDate(b)));
 }
+
+// Arabic nouns change with the number: شهادة واحدة، شهادتان، 5 شهادات، 12 شهادة.
+const nouns = {
+  certificate: ["شهادة واحدة", "شهادتان", "شهادات", "شهادة"],
+  bootcamp: ["معسكر واحد", "معسكران", "معسكرات", "معسكرًا"],
+};
+
+export function count(number, noun) {
+  const [one, two, few, many] = nouns[noun];
+  if (number === 1) return one;
+  if (number === 2) return two;
+  return `${number} ${number % 100 >= 3 && number % 100 <= 10 ? few : many}`;
+}

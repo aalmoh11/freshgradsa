@@ -1,60 +1,36 @@
-import { useState } from "react";
-import { CertificateCard } from "../cards.jsx";
-import { formatDate } from "../format.js";
-
-const origins = [
-  { id: "all", label: "الكل" },
-  { id: "saudi", label: "سعودية" },
-  { id: "international", label: "عالمية" },
-];
-
-const levels = [
-  { id: "all", label: "الكل" },
-  { id: "beginner", label: "مبتدئ" },
-  { id: "intermediate", label: "متوسط" },
-];
-
-function Filter({ label, options, value, onChange }) {
-  return (
-    <div className="filter" role="group" aria-label={label}>
-      <span aria-hidden="true">{label}</span>
-      {options.map((option) => (
-        <button
-          key={option.id}
-          type="button"
-          aria-pressed={option.id === value}
-          onClick={() => onChange(option.id)}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
-  );
-}
+import { CardList, CertificateCard } from "../components/Cards.jsx";
+import JobFilter from "../components/JobFilter.jsx";
+import PageHead from "../components/PageHead.jsx";
+import { count } from "../format.js";
+import { useJobFilter } from "../useJobFilter.js";
+import { usePage } from "../usePage.js";
 
 export default function Certificates({ data }) {
-  const [level, setLevel] = useState("all");
-  const [origin, setOrigin] = useState("all");
-  const certificates = data.certificates
-    .filter((certificate) => level === "all" || certificate.level === level)
-    .filter((certificate) => origin === "all" || (origin === "saudi") === Boolean(certificate.saudi));
+  const filter = useJobFilter(data.jobs);
+  usePage(
+    "الشهادات المهنية",
+    "شهادات مهنية مرتبة حسب المسمى الوظيفي، مع الجهة المقدمة والرابط الرسمي لكل شهادة.",
+    "/certificates",
+  );
+
+  const all = data.certificates.map((certificate) => ({
+    certificate,
+    jobs: data.jobs.filter((job) => job.certificates.includes(certificate.id)),
+  }));
+  const shown = all.filter(
+    ({ jobs }) =>
+      filter.selected.length === 0 || jobs.some((job) => filter.selected.includes(job.id)),
+  );
 
   return (
     <>
-      <title>خريج | الشهادات</title>
-      <div className="intro">
-        <h1>الشهادات</h1>
-        <p>آخر تشيك: {formatDate(data.checkedOn.certificates)}</p>
-      </div>
-      <div className="filters">
-        <Filter label="الجهة" options={origins} value={origin} onChange={setOrigin} />
-        <Filter label="المستوى" options={levels} value={level} onChange={setLevel} />
-      </div>
-      <ul className="cards">
-        {certificates.map((certificate) => (
-          <CertificateCard key={certificate.id} certificate={certificate} />
+      <PageHead title="الشهادات المهنية" updated={data.checkedOn.certificates} />
+      <JobFilter data={data} filter={filter} result={count(shown.length, "certificate")} />
+      <CardList>
+        {shown.map(({ certificate, jobs }) => (
+          <CertificateCard key={certificate.id} certificate={certificate} jobs={jobs} />
         ))}
-      </ul>
+      </CardList>
     </>
   );
 }

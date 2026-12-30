@@ -62,12 +62,39 @@ test("every bootcamp points to jobs that exist", async () => {
   }
 });
 
-test("every certificate has a level and an official link", async () => {
+test("every certificate has a provider and an official link", async () => {
   const certificates = (await request(app).get("/api/certificates")).body;
   const ids = certificates.map((certificate) => certificate.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const certificate of certificates) {
-    assert.ok(["beginner", "intermediate"].includes(certificate.level), certificate.id);
+    assert.ok(certificate.name && certificate.provider, certificate.id);
     assert.match(certificate.url, /^https:\/\//);
   }
+});
+
+test("every career path has a field, an Arabic title and skills", async () => {
+  const { fields, jobs } = (await request(app).get("/api/jobs")).body;
+  const ids = fields.map((field) => field.id);
+  for (const job of jobs) {
+    assert.ok(ids.includes(job.field), job.id);
+    assert.ok(job.titleAr, job.id);
+    assert.ok(job.skills.length > 0, job.id);
+  }
+});
+
+test("every certificate and bootcamp belongs to a career path", async () => {
+  const { jobs } = (await request(app).get("/api/jobs")).body;
+  const certificates = (await request(app).get("/api/certificates")).body;
+  const programs = (await request(app).get("/api/programs")).body;
+  const linked = new Set(jobs.flatMap((job) => job.certificates));
+  for (const certificate of certificates) assert.ok(linked.has(certificate.id), certificate.id);
+  for (const program of programs.filter((p) => p.type === "bootcamp")) {
+    assert.ok(program.jobs.length > 0, program.name);
+  }
+});
+
+test("the sitemap lists the career paths", async () => {
+  const res = await request(app).get("/sitemap.xml");
+  assert.equal(res.status, 200);
+  assert.match(res.text, /careers\/data-analyst/);
 });
