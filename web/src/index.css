@@ -314,6 +314,10 @@ footer {
   font-size: 0.9375rem;
 }
 
+footer .icon {
+  vertical-align: middle;
+}
+
 /* Pages */
 
 .page {
