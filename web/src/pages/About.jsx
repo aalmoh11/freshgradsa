@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 export default function About() {
   return (
-    <article className="about" lang="ar" dir="rtl">
+    <article className="about">
       <title>خريج | عن الموقع</title>
       <h1>عن خريج</h1>
       <p>
@@ -19,7 +19,7 @@ export default function About() {
           يغلق التقديم.
         </li>
         <li>
-          <Link to="/certificates">الشهادات</Link>: شهادات سعودية وعالمية، مع المستوى والسعر.
+          <Link to="/certificates">الشهادات</Link>: شهادات سعودية وعالمية، مع مستوى كل شهادة.
         </li>
         <li>
           <Link to="/bootcamps">المعسكرات</Link>: معسكرات وبرامج تدريبية قصيرة، ومتى تبدأ.

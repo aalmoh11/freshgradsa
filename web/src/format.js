@@ -2,18 +2,12 @@
 export const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" });
 
 export function formatDate(date) {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", {
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
   });
-}
-
-export function formatPrice(price) {
-  if (price === "coursera") return "Monthly Coursera subscription";
-  if (price === "udacity") return "Monthly Udacity subscription";
-  return price ?? "Price on the official page";
 }
 
 function nextDate(program) {

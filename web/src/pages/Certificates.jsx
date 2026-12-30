@@ -3,15 +3,15 @@ import { CertificateCard } from "../cards.jsx";
 import { formatDate } from "../format.js";
 
 const origins = [
-  { id: "all", label: "All" },
-  { id: "saudi", label: "Saudi" },
-  { id: "international", label: "International" },
+  { id: "all", label: "الكل" },
+  { id: "saudi", label: "سعودية" },
+  { id: "international", label: "عالمية" },
 ];
 
 const levels = [
-  { id: "all", label: "All" },
-  { id: "beginner", label: "Beginner" },
-  { id: "intermediate", label: "Intermediate" },
+  { id: "all", label: "الكل" },
+  { id: "beginner", label: "مبتدئ" },
+  { id: "intermediate", label: "متوسط" },
 ];
 
 function Filter({ label, options, value, onChange }) {
@@ -41,14 +41,14 @@ export default function Certificates({ data }) {
 
   return (
     <>
-      <title>خريج | Certificates</title>
+      <title>خريج | الشهادات</title>
       <div className="intro">
-        <h1>Certificates</h1>
-        <p>Last checked: {formatDate(data.checkedOn.certificates)}</p>
+        <h1>الشهادات</h1>
+        <p>آخر تشيك: {formatDate(data.checkedOn.certificates)}</p>
       </div>
       <div className="filters">
-        <Filter label="From" options={origins} value={origin} onChange={setOrigin} />
-        <Filter label="Level" options={levels} value={level} onChange={setLevel} />
+        <Filter label="الجهة" options={origins} value={origin} onChange={setOrigin} />
+        <Filter label="المستوى" options={levels} value={level} onChange={setLevel} />
       </div>
       <ul className="cards">
         {certificates.map((certificate) => (

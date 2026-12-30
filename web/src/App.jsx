@@ -24,7 +24,7 @@ function ThemeButton() {
     <button
       className="theme"
       type="button"
-      aria-label={`Switch to ${next} colors`}
+      aria-label={next === "night" ? "التبديل إلى الألوان الليلية" : "التبديل إلى الألوان النهارية"}
       onClick={() => {
         chooseTheme(next);
         setTheme(next);
@@ -40,7 +40,7 @@ function ThemeButton() {
           </>
         )}
       </svg>
-      {next === "night" ? "Night" : "Day"}
+      {next === "night" ? "ليلي" : "نهاري"}
     </button>
   );
 }
@@ -57,9 +57,9 @@ function Pages({ data }) {
         path="*"
         element={
           <div className="intro">
-            <h1>Page not found</h1>
+            <h1>الصفحة غير موجودة</h1>
             <p>
-              Go to the <Link to="/">home page</Link>.
+              ارجع إلى <Link to="/">الصفحة الرئيسية</Link>.
             </p>
           </div>
         }
@@ -90,30 +90,33 @@ function App() {
     <>
       <header>
         <div className="bar">
-          <nav aria-label="Main">
-            <NavLink to="/" end>
-              Jobs
-            </NavLink>
-            <NavLink to="/graduate-programs">Graduate Programs</NavLink>
-            <NavLink to="/certificates">Certificates</NavLink>
-            <NavLink to="/bootcamps">Bootcamps</NavLink>
-            <NavLink to="/about">About</NavLink>
-          </nav>
-          <ThemeButton />
-          <Link className="logo" to="/" lang="ar" dir="rtl">
+          <Link className="logo" to="/">
             <Logo />
           </Link>
+          <nav aria-label="القائمة الرئيسية">
+            <NavLink to="/" end>
+              الوظائف
+            </NavLink>
+            <NavLink to="/graduate-programs">برامج الخريجين</NavLink>
+            <NavLink to="/certificates">الشهادات</NavLink>
+            <NavLink to="/bootcamps">المعسكرات</NavLink>
+            <NavLink to="/about">عن الموقع</NavLink>
+          </nav>
+          <ThemeButton />
         </div>
       </header>
 
       <main>
-        {error && <p className="message">Could not load the page. Refresh it in a moment.</p>}
-        {!error && !data && <p className="message">Loading...</p>}
+        {error && <p className="message">تعذر تحميل الصفحة. حدّثها بعد لحظات.</p>}
+        {!error && !data && <p className="message">جارٍ التحميل...</p>}
         {data && <Pages data={data} />}
       </main>
 
       <footer>
-        <p>Unofficial site. Check the official page before you register or pay.</p>
+        <p>
+          موقع غير رسمي. تأكد من الصفحة الرسمية قبل أن تسجّل أو تدفع.{" "}
+          <Link to="/about">عن الموقع</Link>
+        </p>
       </footer>
     </>
   );

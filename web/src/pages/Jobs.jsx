@@ -3,8 +3,8 @@ import { CertificateCard, ProgramCard } from "../cards.jsx";
 import { openPrograms } from "../format.js";
 
 const groups = [
-  { id: "tech", label: "Tech" },
-  { id: "business", label: "Business and engineering" },
+  { id: "tech", label: "التقنية" },
+  { id: "business", label: "الأعمال والهندسة والصحة" },
 ];
 
 export default function Jobs({ data }) {
@@ -21,16 +21,15 @@ export default function Jobs({ data }) {
 
   return (
     <>
-      <title>خريج | Jobs</title>
+      <title>خريج | الوظائف</title>
       <div className="intro">
-        <h1>Which job do you want?</h1>
-        <p>Pick a job to see the certificates and bootcamps that help a fresh graduate get it.</p>
+        <h1>ما الوظيفة التي تريدها؟</h1>
       </div>
 
       <div className="jobs">
         <label className="job-select">
-          Job
-          <select value={job.id} onChange={(event) => choose(event.target.value)}>
+          الوظيفة
+          <select lang="en" value={job.id} onChange={(event) => choose(event.target.value)}>
             {groups.map((group) => (
               <optgroup key={group.id} label={group.label}>
                 {data.jobs
@@ -54,6 +53,8 @@ export default function Jobs({ data }) {
                   .map((item) => (
                     <li key={item.id}>
                       <button
+                        lang="en"
+                        dir="ltr"
                         type="button"
                         aria-pressed={item.id === job.id}
                         onClick={() => choose(item.id)}
@@ -68,10 +69,10 @@ export default function Jobs({ data }) {
         </div>
 
         <div>
-          <h2 className="job-title">{job.title}</h2>
+          <h2 className="job-title" lang="en" dir="auto">{job.title}</h2>
           <p>{job.about}</p>
 
-          <h2>Certificates</h2>
+          <h2>الشهادات</h2>
           <ul className="cards">
             {certificates.map((certificate, index) => (
               <CertificateCard
@@ -82,7 +83,7 @@ export default function Jobs({ data }) {
             ))}
           </ul>
 
-          <h2>Bootcamps</h2>
+          <h2>المعسكرات</h2>
           {bootcamps.length > 0 ? (
             <ul className="cards">
               {bootcamps.map((program) => (
@@ -91,7 +92,7 @@ export default function Jobs({ data }) {
             </ul>
           ) : (
             <p>
-              No bootcamp for this job right now. See <Link to="/bootcamps">all bootcamps</Link>.
+              لا يوجد معسكر لهذه الوظيفة الآن. شاهد <Link to="/bootcamps">كل المعسكرات</Link>.
             </p>
           )}
         </div>

@@ -6,10 +6,10 @@ export default function Bootcamps({ data }) {
 
   return (
     <>
-      <title>خريج | Bootcamps</title>
+      <title>خريج | المعسكرات</title>
       <div className="intro">
-        <h1>Bootcamps</h1>
-        <p>Last checked: {formatDate(data.checkedOn.bootcamps)}</p>
+        <h1>المعسكرات</h1>
+        <p>آخر تشيك: {formatDate(data.checkedOn.bootcamps)}</p>
       </div>
       <ul className="cards">
         {bootcamps.map((program) => (
