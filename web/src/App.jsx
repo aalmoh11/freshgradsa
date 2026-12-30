@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Route, Routes, useLocation } from "react-router";
 import Header from "./components/Header.jsx";
+import Icon from "./components/Icon.jsx";
 import { LoadError, Loading } from "./components/States.jsx";
 import About from "./pages/About.jsx";
 import Bootcamps from "./pages/Bootcamps.jsx";
@@ -64,6 +65,12 @@ function App() {
         <p>
           خريج منصة مستقلة. تأكد من التفاصيل في الصفحة الرسمية قبل التسجيل.{" "}
           <Link to="/about">عن خريج</Link>
+        </p>
+        <p>
+          للتواصل والاقتراحات:{" "}
+          <a href="mailto:at.almuhanna@gmail.com" aria-label="راسلنا على at.almuhanna@gmail.com" title="at.almuhanna@gmail.com">
+            <Icon name="mail" />
+          </a>
         </p>
       </footer>
     </>
