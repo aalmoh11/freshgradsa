@@ -17,14 +17,7 @@ export default function GraduatePrograms({ data }) {
       <title>خريج | Graduate Development Programs</title>
       <div className="intro">
         <h1>Graduate Development Programs</h1>
-        <p>
-          Programs and jobs for fresh graduates of every major, with the nearest closing date first.
-          Last checked on {formatDate(data.checkedOn)}. You can also look at{" "}
-          <a href="https://gdps-ksa.glide.page/dl/d0a5f4" target="_blank" rel="noreferrer">
-            3atabah
-          </a>
-          , which lists when programs usually open.
-        </p>
+        <p>Last checked: {formatDate(data.checkedOn.gdps)}</p>
       </div>
       <label className="search">
         Search by company, major or city

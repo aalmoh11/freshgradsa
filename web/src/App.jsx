@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router";
 import Logo from "./Logo.jsx";
 import { chooseTheme, currentTheme, onDeviceChange } from "./theme.js";
+import About from "./pages/About.jsx";
 import Bootcamps from "./pages/Bootcamps.jsx";
 import Certificates from "./pages/Certificates.jsx";
 import GraduatePrograms from "./pages/GraduatePrograms.jsx";
@@ -51,6 +52,7 @@ function Pages({ data }) {
       <Route path="/graduate-programs" element={<GraduatePrograms data={data} />} />
       <Route path="/certificates" element={<Certificates data={data} />} />
       <Route path="/bootcamps" element={<Bootcamps data={data} />} />
+      <Route path="/about" element={<About />} />
       <Route
         path="*"
         element={
@@ -95,6 +97,7 @@ function App() {
             <NavLink to="/graduate-programs">Graduate Programs</NavLink>
             <NavLink to="/certificates">Certificates</NavLink>
             <NavLink to="/bootcamps">Bootcamps</NavLink>
+            <NavLink to="/about">About</NavLink>
           </nav>
           <ThemeButton />
           <Link className="logo" to="/" lang="ar" dir="rtl">

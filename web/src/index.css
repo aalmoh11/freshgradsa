@@ -225,6 +225,21 @@ h2 {
   line-height: 1.4;
 }
 
+.about {
+  max-width: 62ch;
+  margin-inline: auto;
+  font-size: 1.125rem;
+  line-height: 1.9;
+}
+
+.about h1 {
+  margin-bottom: 12px;
+}
+
+.about li + li {
+  margin-top: 8px;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
@@ -424,6 +439,10 @@ footer {
     padding: 6px 10px;
     background: var(--surface);
     text-align: center;
+  }
+
+  nav a:last-child {
+    grid-column: 1 / -1;
   }
 
   header {

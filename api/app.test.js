@@ -27,6 +27,21 @@ test("every program has a name, a link, and a closing date or null", async () =>
   }
 });
 
+test("every page has the date it was last checked", async () => {
+  const { checkedOn } = (await request(app).get("/api/jobs")).body;
+  for (const page of ["bootcamps", "gdps", "certificates"]) {
+    assert.match(checkedOn[page], /^\d{4}-\d{2}-\d{2}$/);
+  }
+});
+
+test("program ids are not repeated, and start dates are dates", async () => {
+  const programs = (await request(app).get("/api/programs")).body;
+  assert.equal(new Set(programs.map((program) => program.id)).size, programs.length);
+  for (const program of programs.filter((p) => p.startsOn)) {
+    assert.match(program.startsOn, /^\d{4}-\d{2}-\d{2}$/);
+  }
+});
+
 test("every job points to certificates that exist", async () => {
   const { jobs } = (await request(app).get("/api/jobs")).body;
   const certificates = (await request(app).get("/api/certificates")).body;

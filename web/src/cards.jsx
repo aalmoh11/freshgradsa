@@ -40,9 +40,9 @@ export function ProgramCard({ program }) {
       {place && <p>{place}</p>}
       {program.majors && <p className="note">Majors: {program.majors}</p>}
       {program.note && <p className="note">{program.note}</p>}
-      {program.closesOn ? (
-        <p className="tag">Apply by {formatDate(program.closesOn)}</p>
-      ) : (
+      {program.startsOn && <p className="tag">Starts {formatDate(program.startsOn)}</p>}
+      {program.closesOn && <p className="tag">Apply by {formatDate(program.closesOn)}</p>}
+      {!program.startsOn && !program.closesOn && (
         <p className="tag muted">No closing date found. Check that it is open</p>
       )}
       {!program.confirmed && (

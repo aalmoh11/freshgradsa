@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CertificateCard } from "../cards.jsx";
+import { formatDate } from "../format.js";
 
 const origins = [
   { id: "all", label: "All" },
@@ -43,17 +44,7 @@ export default function Certificates({ data }) {
       <title>خريج | Certificates</title>
       <div className="intro">
         <h1>Certificates</h1>
-        <p>
-          Saudi nationals may get the exam fee back from{" "}
-          <a
-            href="https://www.hrdf.org.sa/products-and-services/programs/individuals/training/professional-certificates/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            HRDF
-          </a>{" "}
-          after passing, if the certificate is on its list.
-        </p>
+        <p>Last checked: {formatDate(data.checkedOn.certificates)}</p>
       </div>
       <div className="filters">
         <Filter label="From" options={origins} value={origin} onChange={setOrigin} />

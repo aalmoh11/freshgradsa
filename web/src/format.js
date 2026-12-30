@@ -16,10 +16,15 @@ export function formatPrice(price) {
   return price ?? "Price on the official page";
 }
 
-// Programs that are not past their closing date, nearest date first.
+function nextDate(program) {
+  return program.closesOn ?? program.startsOn ?? "9999";
+}
+
+// Programs that have not closed or started yet, nearest date first.
 export function openPrograms(programs, type) {
   return programs
     .filter((program) => program.type === type)
     .filter((program) => program.closesOn === null || program.closesOn >= today)
-    .sort((a, b) => (a.closesOn ?? "9999").localeCompare(b.closesOn ?? "9999"));
+    .filter((program) => !program.startsOn || program.startsOn >= today)
+    .sort((a, b) => nextDate(a).localeCompare(nextDate(b)));
 }

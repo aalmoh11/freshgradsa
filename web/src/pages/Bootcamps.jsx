@@ -9,13 +9,7 @@ export default function Bootcamps({ data }) {
       <title>خريج | Bootcamps</title>
       <div className="intro">
         <h1>Bootcamps</h1>
-        <p>
-          Tech bootcamps in Saudi Arabia. Last checked on {formatDate(data.checkedOn)}. For more, see{" "}
-          <a href="https://tuwaiq.edu.sa/bootcamps" target="_blank" rel="noreferrer">
-            Tuwaiq Academy
-          </a>
-          .
-        </p>
+        <p>Last checked: {formatDate(data.checkedOn.bootcamps)}</p>
       </div>
       <ul className="cards">
         {bootcamps.map((program) => (
