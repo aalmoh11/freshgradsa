@@ -408,7 +408,7 @@ footer {
   text-align: center;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 880px) {
   .bar {
     flex-wrap: wrap;
     justify-content: space-between;
